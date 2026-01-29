@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>💖 Vedanshi 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+  background: linear-gradient(#ff5f8f,#ff9a9e);
+  text-align:center;
+  color:white;
+  overflow:hidden;
+}
+.step{display:none;padding:40px 20px;}
+.step.active{display:block;}
+button{
+  padding:12px 26px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  margin-top:22px;
+  background:#fff;
+  color:#ff3366;
+}
+.flower{
+  position:fixed;
+  top:-40px;
+  font-size:24px;
+  animation:fall 6s linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+.name{color:#ffe600;font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<div class="step active">
+  <h1>👀 Hey <span class="name">Vedanshi</span></h1>
+  <p>Ek chhota sa surprise hai sirf tumhare liye 💝</p>
+  <button onclick="nextStep()">Open 💖</button>
+</div>
+
+<div class="step">
+  <h1>😊 Smile Please</h1>
+  <p><span class="name">Vedanshi</span>, tumhari smile sabse cute hai 😍</p>
+  <button onclick="nextStep()">Next 🌸</button>
+</div>
+
+<div class="step">
+  <h1>🌹 Flowers for You</h1>
+  <p>Real phool nahi… par feelings real hain 💕</p>
+  <button onclick="nextStep()">Aur 💐</button>
+</div>
+
+<div class="step">
+  <h1>💓 Dil Ki Baat</h1>
+  <p>Tum ho to sab kuch perfect lagta hai ✨</p>
+  <button onclick="nextStep()">Last 💖</button>
+</div>
+
+<div class="step">
+  <h1>💍 Will You Be My Valentine?</h1>
+  <p>Main har Valentine tumhare saath manana chahta hoon ❤️</p>
+  <button onclick="yes()">YES 💘</button>
+</div>
+
+<script>
+let step=0;
+const steps=document.querySelectorAll('.step');
+function nextStep(){
+  steps[step].classList.remove('active');
+  step++;
+  steps[step].classList.add('active');
+}
+function yes(){
+  document.body.innerHTML="<h1 style='margin-top:40vh'>🥰 Thank You Vedanshi 💖<br>My Forever Valentine 💍</h1>";
+}
+for(let i=0;i<25;i++){
+  let f=document.createElement("div");
+  f.className="flower";
+  f.innerHTML="🌸";
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDelay=Math.random()*5+"s";
+  document.body.appendChild(f);
+}
+</script>
+
+</body>
+</html>
